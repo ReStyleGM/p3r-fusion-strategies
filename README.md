@@ -29,4 +29,4 @@ python import_personas.py caminho/para/personas.tsv
 ```
 
 Cada Persona importada ganha automaticamente seu card na busca e uma página própria no  `/persona?slug=<nome>`.
-## Esse código foi feito apenas para fins de estudo envolvendo IA para uso generativo de estratégias envolvendo às Personas. Um projeto de um fã do jogo sem nenhum fim lucrativo, podem utilizar o código da forma que quiserem!
+## Esse código foi feito apenas para fins de estudo envolvendo IA para uso generativo de estratégias envolvendo às Personas. Um projeto de um fã do jogo sem nenhum fim lucrativo. Podem utilizar o código da forma que quiserem!
