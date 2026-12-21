@@ -1,4 +1,4 @@
-# P3R Velvet Fusion Compendium
+# P3R FUSÕES & ESTRATÉGIAS
 
 Aplicação web inspirada na estética de **Persona 3 Reload** para consulta de Personas, receitas de fusão armazenadas, foi utilizado **SQLite** e geração de análise estratégica utilizando **IA generativa como parte do produto** (API do Gemini via back-end em **Python/Flask**).
 
