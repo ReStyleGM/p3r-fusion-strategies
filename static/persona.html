@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VELVET FUSION MENU - RELOAD</title>
+  <link rel="icon" type="image/png" href="/images/dark-hour-clock.png">
+  <link rel="apple-touch-icon" href="/images/dark-hour-clock.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="persona-page">
+  <nav class="navbar">
+    <a class="brand" href="/">
+      <img class="brand-clock" src="/images/dark-hour-clock.png" alt="Dark Hour Clock">
+      <span class="brand-text">VELVET FUSION MENU - RELOAD</span>
+    </a>
+    <div class="nav-links">
+      <a href="/">Compendium</a>
+      <a class="nav-cta" href="/">Nova busca</a>
+    </div>
+  </nav>
+  <div class="persona-black-frame">
+    <div class="persona-tartarus-stage" id="personaStage">
+      <div class="tartarus-bg-layer" aria-hidden="true"></div>
+      <div class="tartarus-overlay" aria-hidden="true"></div>
+      <div class="clock-hand-backdrop" id="clockBackdrop" aria-hidden="true">
+        <svg class="dark-clock-svg" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="clockGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(53, 255, 141, 0.24)"/>
+              <stop offset="55%" stop-color="rgba(22, 163, 74, 0.14)"/>
+              <stop offset="100%" stop-color="rgba(0, 0, 0, 0)"/>
+            </radialGradient>
+          </defs>
+          <circle cx="300" cy="300" r="285" fill="url(#clockGlow)"/>
+          <circle cx="300" cy="300" r="250" stroke="rgba(53, 255, 141, 0.4)" stroke-width="4"/>
+          <circle cx="300" cy="300" r="215" stroke="rgba(53, 255, 141, 0.26)" stroke-width="2" stroke-dasharray="10 8"/>
+          <circle cx="300" cy="300" r="14" fill="rgba(53, 255, 141, 0.65)"/>
+          <!-- Spikes -->
+          <g fill="rgba(53, 255, 141, 0.34)">
+            <polygon points="300,24 292,50 308,50"/>
+            <polygon points="300,576 292,550 308,550"/>
+            <polygon points="24,300 50,292 50,308"/>
+            <polygon points="576,300 550,292 550,308"/>
+          </g>
+          <!-- Roman Numerals -->
+          <g class="clock-numerals" fill="rgba(160, 255, 200, 0.48)" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="24" text-anchor="middle" dominant-baseline="central">
+            <text x="300" y="76">XII</text>
+            <text x="412" y="106">I</text>
+            <text x="494" y="188">II</text>
+            <text x="524" y="300">III</text>
+            <text x="494" y="412">IV</text>
+            <text x="412" y="494">V</text>
+            <text x="300" y="524">VI</text>
+            <text x="188" y="494">VII</text>
+            <text x="106" y="412">VIII</text>
+            <text x="76" y="300">IX</text>
+            <text x="106" y="188">X</text>
+            <text x="188" y="106">XI</text>
+          </g>
+          <!-- Clock Hands -->
+          <g class="clock-hand-hour" id="clockHourHand">
+            <polygon points="300,150 288,280 295,315 305,315 312,280" fill="rgba(53, 255, 141, 0.68)"/>
+          </g>
+          <g class="clock-hand-minute" id="clockMinuteHand">
+            <polygon points="300,88 292,276 297,320 303,320 308,276" fill="rgba(116, 255, 174, 0.78)"/>
+          </g>
+          <g class="clock-hand-second" id="clockSecondHand">
+            <line x1="300" y1="340" x2="300" y2="64" stroke="rgba(195, 255, 220, 0.92)" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <circle cx="300" cy="300" r="9" fill="#d8ffe8"/>
+        </svg>
+      </div>
+      <main class="container persona-container">
+        <a class="back-link" href="/">← Voltar para o Compendium</a>
+        <div id="detailRoot"></div>
+      </main>
+    </div>
+  </div>
+  <script src="/persona.js"></script>
+</body>
+</html>

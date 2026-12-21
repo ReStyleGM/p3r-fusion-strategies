@@ -1,0 +1,21 @@
+# Segredos / variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Python / cache / ambiente virtual
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Banco local gerado em runtime
+personas.db
+*.sqlite3
+
+# Logs e arquivos de sistema / editor
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

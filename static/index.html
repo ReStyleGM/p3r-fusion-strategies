@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VELVET FUSION MENU - RELOAD</title>
+  <link rel="icon" type="image/png" href="/images/dark-hour-clock.png">
+  <link rel="apple-touch-icon" href="/images/dark-hour-clock.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="/">
+      <img class="brand-clock" src="/images/dark-hour-clock.png" alt="Dark Hour Clock">
+      <span class="brand-text">VELVET FUSION MENU - RELOAD</span>
+    </a>
+    <div class="nav-search">
+      <input id="searchInput" type="search" placeholder="Buscar Persona, Arcana, skill ou fraqueza..." autocomplete="off" aria-autocomplete="list" aria-controls="searchSuggestions" aria-expanded="false">
+      <div id="searchSuggestions" class="search-suggestions" role="listbox" hidden></div>
+    </div>
+    <div class="nav-links">
+      <a href="#recomendadas">Destaques</a>
+      <a href="#compendium">Personas</a>
+      <a class="nav-cta" href="#velvet">Velvet Room</a>
+    </div>
+  </nav>
+
+  <header class="hero-shell" id="heroShell">
+    <div class="hero-bg-image"></div>
+    <div class="hero-overlay"></div>
+    <canvas id="waterCanvas"></canvas>
+    <div class="container">
+      <div class="hero-content">
+        <span class="status-pill"><i></i>Persona 3 Reload Fusion &amp; Strategies</span>
+        <h1 class="hero-title">Suas fusões de <span>Persona</span>, em segundos.</h1>
+        <p class="hero-sub">Eae.. Qual será a sua fusão de Persona hoje? Pesquise elas e consulte a Velvet Room sobre às melhores estratégias para elas! (Aviso: Às consultas são utilizando uma IA).</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#compendium">Abrir Compendium</a>
+          <a class="btn btn-ghost" href="#velvet">A Velvet Room o espera</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="calendar-backdrop-shell" id="calendarShell">
+    <div class="calendar-bg-layer" aria-hidden="true">
+      <svg class="calendar-bg-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <!-- Base dark navy-black calendar background -->
+        <rect width="1600" height="900" fill="#101522"/>
+        <!-- Iconic diagonal royal blue band -->
+        <polygon points="0,120 1600,520 1600,740 0,340" fill="#094aa6" opacity="0.92"/>
+        <!-- Subtle secondary diagonal sheen -->
+        <polygon points="0,120 1600,520 1600,536 0,136" fill="rgba(56, 217, 255, 0.22)"/>
+        <!-- Concentric blue sonar ripple rings around highlighted day -->
+        <g opacity="0.7">
+          <circle cx="910" cy="462" r="142" fill="none" stroke="#2c7be5" stroke-width="26" opacity="0.34"/>
+          <circle cx="910" cy="462" r="88" fill="none" stroke="#4294ff" stroke-width="20" opacity="0.45"/>
+          <circle cx="910" cy="462" r="46" fill="#1560d4" opacity="0.75"/>
+        </g>
+        <!-- Crisp diagonal white timeline line -->
+        <line x1="510" y1="900" x2="1600" y2="162" stroke="#f4f9ff" stroke-width="4" opacity="0.82"/>
+        <!-- Month/Year calendar motif on left blue band -->
+        <g font-family="Montserrat, sans-serif" fill="#f4f9ff" opacity="0.28">
+          <text x="128" y="254" font-size="38" font-weight="800">2009</text>
+          <text x="128" y="286" font-size="22" font-weight="700">April</text>
+          <text x="295" y="346" font-size="185" font-weight="900">4</text>
+        </g>
+        <!-- Day markers & moon phases along timeline -->
+        <g font-family="Montserrat, sans-serif" font-weight="800" fill="#f4f9ff" opacity="0.26">
+          <text x="385" y="875" font-size="58">4</text>
+          <text x="444" y="868" font-size="22" letter-spacing="2">SAT</text>
+          <rect x="444" y="876" width="54" height="7" fill="#32b8f5"/>
+
+          <text x="530" y="772" font-size="58">5</text>
+          <text x="588" y="766" font-size="22" letter-spacing="2">SUN</text>
+          <rect x="588" y="774" width="58" height="7" fill="#d93829"/>
+
+          <text x="688" y="655" font-size="58">6</text>
+          <text x="746" y="649" font-size="22" letter-spacing="2">MON</text>
+
+          <text x="885" y="486" font-size="68" opacity="0.88">7</text>
+          <text x="952" y="478" font-size="24" letter-spacing="2" opacity="0.88">TUE</text>
+
+          <text x="1115" y="365" font-size="58">8</text>
+          <text x="1174" y="359" font-size="22" letter-spacing="2">WED</text>
+
+          <text x="1250" y="255" font-size="58">9</text>
+          <text x="1308" y="249" font-size="22" letter-spacing="2">THU</text>
+
+          <text x="1368" y="155" font-size="58">10</text>
+          <text x="1450" y="149" font-size="22" letter-spacing="2">FRI</text>
+        </g>
+        <!-- Moon phase circles -->
+        <circle cx="764" cy="770" r="38" fill="#182034" stroke="rgba(244,249,255,0.22)" stroke-width="2"/>
+        <path d="M 764 732 A 38 38 0 1 1 756 807 A 32 38 0 1 0 764 732 Z" fill="rgba(244,249,255,0.34)"/>
+        <circle cx="914" cy="672" r="38" fill="#f4f9ff" opacity="0.28"/>
+        <!-- Highlighted golden Full Moon circle -->
+        <circle cx="1158" cy="526" r="46" fill="none" stroke="rgba(244,249,255,0.58)" stroke-width="5"/>
+        <circle cx="1158" cy="526" r="37" fill="#e8c81a" opacity="0.52"/>
+        <circle cx="1338" cy="395" r="36" fill="#f4f9ff" opacity="0.26"/>
+        <circle cx="1478" cy="296" r="36" fill="#f4f9ff" opacity="0.24"/>
+      </svg>
+    </div>
+    <div class="philemon-layer" id="philemonLayer" aria-hidden="true"></div>
+    <main class="container">
+    <section class="carousel-section" id="recomendadas">
+      <div class="row-head">
+        <h2><i></i>Personas mais utilizadas e recomendadas</h2>
+        <div class="carousel-controls">
+          <button class="icon-btn" id="prevCarousel" aria-label="Anterior">‹</button>
+          <button class="icon-btn" id="nextCarousel" aria-label="Próximo">›</button>
+        </div>
+      </div>
+      <div id="carouselTrack" class="carousel-track"></div>
+    </section>
+
+    <section class="section-heading" id="compendium">
+      <h2>Compendium</h2>
+      <p>Clique em Mostrar mais para abrir a página exclusiva da Persona durante a Dark Hour.</p>
+    </section>
+
+    <section id="personaGrid" class="grid"></section>
+    <div id="compendiumPaginationWrap" class="pagination-wrap" hidden>
+      <p id="paginationInfo" class="pagination-info"></p>
+      <nav id="paginationBar" class="pagination-bar" aria-label="Paginação do Compendium"></nav>
+    </div>
+  </main>
+
+  <footer class="velvet-footer" id="velvet">
+    <div class="container velvet-footer-container">
+      <div class="velvet-section">
+        <div class="velvet-copy">
+          <span class="status-pill" style="margin-bottom:14px;"><i></i>00:00 &bull; Contrato da Velvet Room</span>
+          <h2>A <span>Velvet Room</span> o espera.</h2>
+          <p class="hero-sub">Cada consulta enviada para a IA combina dados reais do banco SQLite com engenharia de prompt estruturada para montar uma estratégia coerente com o seu momento no jogo.</p>
+          <div class="velvet-list">
+            <div class="velvet-item">
+              <b>01</b>
+              <p class="meta"><strong>Coleta no SQLite:</strong> o back-end em Python reúne atributos, fraquezas, skills e receitas de fusão da Persona selecionada.</p>
+            </div>
+            <div class="velvet-item">
+              <b>02</b>
+              <p class="meta"><strong>Análise da IA (Gemini):</strong> os dados viram um prompt estruturado que retorna resumo, pontos fortes, cuidados, build e dica de fusão em JSON.</p>
+            </div>
+            <div class="velvet-item">
+              <b>03</b>
+              <p class="meta"><strong>Cache Inteligente:</strong> a resposta é salva no banco para carregamento instantâneo e pode ser recalculada quando quiser em S.E.E.S.</p>
+            </div>
+            <div class="velvet-item">
+              <b>04</b>
+              <p class="meta"><strong>Open Source:</strong> todo o código do site é open source e aberto para o uso.</p>
+            </div>
+          </div>
+        </div>
+        <div class="tarot-stage">
+          <div class="tarot-card" id="tarotCard">
+            <img src="/images/fool-card.png" alt="Arcana The Fool">
+            <div class="tarot-glare" id="tarotGlare"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-note">VELVET FUSION MENU - RELOAD &bull; Projeto Open Source inspirado em Persona 3 Reload.</p>
+        <a class="footer-github" href="https://github.com/ReStyleGM" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span>github.com/ReStyleGM</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
